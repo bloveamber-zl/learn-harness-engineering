@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Base</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <p class="eyebrow">Knowledge Base</p>
+          <h1>文档列表</h1>
+          <p id="dataPath" class="data-path"></p>
+        </div>
+
+        <form id="documentForm" class="document-form">
+          <input id="docTitle" type="text" placeholder="新文档标题" maxlength="80" required />
+          <textarea id="docBody" rows="6" placeholder="输入文档内容，保存在本地数据目录中。" required></textarea>
+          <button type="submit">保存到本地知识库</button>
+        </form>
+
+        <div id="documentList" class="document-list"></div>
+      </aside>
+
+      <main class="workspace">
+        <section class="selected-document">
+          <div class="selected-document__header">
+            <p class="eyebrow">Selected Document</p>
+            <h2 id="selectedTitle">请选择左侧文档</h2>
+          </div>
+          <article id="selectedBody" class="selected-document__body">
+            文档内容会显示在这里，问答面板会基于本地文档做回答。
+          </article>
+        </section>
+
+        <section class="qa-panel">
+          <div class="qa-panel__header">
+            <p class="eyebrow">Ask</p>
+            <h2>问答面板</h2>
+          </div>
+
+          <div id="conversation" class="conversation"></div>
+
+          <form id="qaForm" class="qa-form">
+            <textarea
+              id="questionInput"
+              rows="3"
+              placeholder="基于本地知识库提问，例如：应用的数据目录会保存什么？"
+              required
+            ></textarea>
+            <button type="submit">提问</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <template id="documentItemTemplate">
+      <button class="document-item" type="button">
+        <span class="document-item__title"></span>
+        <span class="document-item__meta"></span>
+        <span class="document-item__excerpt"></span>
+      </button>
+    </template>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <p class="message__role"></p>
+        <div class="message__body"></div>
+      </article>
+    </template>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
