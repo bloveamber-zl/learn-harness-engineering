@@ -1,0 +1,13 @@
+{
+  "name": "electron-knowledge-base",
+  "version": "1.0.0",
+  "description": "A local-first Electron knowledge base with document browsing and Q&A.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0"
+  }
+}

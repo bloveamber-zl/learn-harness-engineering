@@ -8,7 +8,7 @@ cd "$ROOT_DIR"
 # 按你的项目实际情况替换这些命令。
 INSTALL_CMD=(npm install)
 VERIFY_CMD=(npm test)
-START_CMD=(npm run dev)
+START_CMD=(npm start)
 
 echo "==> 当前目录: $PWD"
 echo "==> 同步依赖"

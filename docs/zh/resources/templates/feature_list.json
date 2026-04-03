@@ -1,6 +1,6 @@
 {
-  "project": "替换成你的项目名",
-  "last_updated": "YYYY-MM-DD",
+  "project": "electron-knowledge-base",
+  "last_updated": "2026-04-03",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -14,48 +14,52 @@
   },
   "features": [
     {
-      "id": "chat-001",
+      "id": "kb-001",
       "priority": 1,
-      "area": "chat",
-      "title": "创建新会话",
-      "user_visible_behavior": "用户点击 New Chat 后，可以看到一个新的空白对话。",
-      "status": "not_started",
+      "area": "desktop-shell",
+      "title": "搭建双栏知识库主界面并创建本地数据目录",
+      "user_visible_behavior": "应用启动后，左侧显示文档列表与本地数据目录信息，右侧显示文档编辑区和问答面板，并自动创建 knowledge-base/documents 本地目录。",
+      "status": "blocked",
       "verification": [
-        "打开应用。",
-        "点击 New Chat。",
-        "确认侧边栏出现一个新会话。",
-        "确认主面板显示空白对话状态。"
+        "运行 `npm test`，确认本地数据目录创建、文档持久化和问答匹配测试全部通过。",
+        "运行 `npm start` 或 `RUN_START_COMMAND=1 ./init.sh`，确认 Electron 可以加载主窗口。",
+        "在主窗口中确认左侧为文档列表区域，右侧为问答面板区域，并能看到本地数据目录路径。",
+        "保存一篇文档，确认数据目录下生成对应 JSON 文件。"
       ],
-      "evidence": [],
-      "notes": ""
+      "evidence": [
+        "2026-04-03: `npm test` 通过，覆盖本地数据目录创建、文档保存和中文问答匹配。",
+        "2026-04-03: `node --check src/main.js`、`node --check src/kb.js`、`node --check src/renderer/app.js` 通过。",
+        "2026-04-03: `./init.sh` 在沙箱内失败，错误为 npm registry 连接被拒绝；提权后 `npm install` 可执行，但 Electron 二进制下载速度极慢。"
+      ],
+      "notes": "完整 Electron 启动验证依赖 Electron 二进制下载完成。2026-04-03 会话中，`node node_modules/electron/install.js` 下载 `electron-v36.9.5-darwin-arm64.zip` 时仅推进到约 7%，未在本轮完成。"
     },
     {
-      "id": "chat-002",
+      "id": "kb-002",
       "priority": 2,
-      "area": "chat",
-      "title": "在当前会话里发送消息",
-      "user_visible_behavior": "用户提交一条消息后，可以在当前线程中看到它。",
+      "area": "documents",
+      "title": "重启后保留用户文档",
+      "user_visible_behavior": "用户保存的文档在应用重启后仍会出现在左侧文档列表中。",
       "status": "not_started",
       "verification": [
-        "打开一个已有会话。",
-        "在输入框中输入消息。",
-        "提交消息。",
-        "确认线程中出现这条新消息。"
+        "启动应用并保存两篇新文档。",
+        "关闭并重新启动应用。",
+        "确认左侧列表仍显示刚才保存的两篇文档。"
       ],
       "evidence": [],
       "notes": ""
     },
     {
-      "id": "chat-003",
+      "id": "kb-003",
       "priority": 3,
-      "area": "chat",
-      "title": "持久化保存会话列表",
-      "user_visible_behavior": "应用重启后，用户仍能看到之前创建的会话。",
+      "area": "qa",
+      "title": "在问答面板展示引用来源并支持跳转",
+      "user_visible_behavior": "用户提问后能看到回答及引用文档，并能点击引用切换到对应文档。",
       "status": "not_started",
       "verification": [
-        "创建两个会话。",
-        "重启应用。",
-        "确认两个会话仍显示在侧边栏中。"
+        "启动应用并准备至少两篇文档。",
+        "在右侧问答面板提一个命中文档的问题。",
+        "确认回答下方显示引用来源。",
+        "点击引用来源，确认左侧文档选择切换到对应文档。"
       ],
       "evidence": [],
       "notes": ""

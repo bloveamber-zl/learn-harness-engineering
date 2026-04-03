@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>知识库工作台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="sidebar__top">
+          <p class="eyebrow">Local Knowledge Base</p>
+          <h1>文档知识库</h1>
+          <p class="sidebar__summary">
+            左侧浏览本地文档，右侧围绕知识库提问并维护内容。
+          </p>
+        </div>
+
+        <section class="data-card">
+          <p class="data-card__label">本地数据目录</p>
+          <code id="dataDir" class="data-card__path">加载中...</code>
+          <p class="data-card__hint">应用会自动创建目录并把文档保存为 JSON 文件。</p>
+        </section>
+
+        <div class="sidebar__actions">
+          <button id="newDocumentButton" class="ghost-button" type="button">新建文档</button>
+        </div>
+
+        <section class="doc-list-section">
+          <div class="section-heading">
+            <h2>文档列表</h2>
+            <span id="documentCount" class="count-badge">0</span>
+          </div>
+          <div id="documentList" class="doc-list" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="panel panel--editor">
+          <div class="section-heading">
+            <h2>文档编辑</h2>
+            <span id="selectedMeta" class="panel-meta">未选择文档</span>
+          </div>
+
+          <form id="documentForm" class="stack">
+            <label class="field">
+              <span>标题</span>
+              <input id="documentTitle" name="title" type="text" placeholder="例如：团队术语表" required />
+            </label>
+
+            <label class="field field--grow">
+              <span>内容</span>
+              <textarea
+                id="documentBody"
+                name="body"
+                rows="12"
+                placeholder="把可供检索和问答的知识写在这里。"
+                required
+              ></textarea>
+            </label>
+
+            <div class="panel-actions">
+              <button class="primary-button" type="submit">保存到本地知识库</button>
+              <span id="saveStatus" class="status-text" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--qa">
+          <div class="section-heading">
+            <h2>问答面板</h2>
+            <span class="panel-meta">基于当前本地文档即时检索</span>
+          </div>
+
+          <form id="questionForm" class="stack">
+            <label class="field">
+              <span>提问</span>
+              <textarea
+                id="questionInput"
+                rows="4"
+                placeholder="例如：本地数据目录里保存了什么？"
+                required
+              ></textarea>
+            </label>
+
+            <div class="panel-actions">
+              <button class="primary-button" type="submit">开始提问</button>
+              <span id="questionStatus" class="status-text" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="answer-card">
+            <p class="answer-card__label">回答</p>
+            <pre id="answerOutput" class="answer-output">等待提问。</pre>
+            <div>
+              <p class="answer-card__label">引用文档</p>
+              <div id="sources" class="sources"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
